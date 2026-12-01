@@ -33,7 +33,7 @@
 
     <!-- Header -->
     <div class="header">
-      <h2>Educational Games Campanita 🔔</h2>
+      <h2 id="pageTitle">Educational Games Campanita 🔔</h2>
     </div>
 
     <!-- Main Viewer -->
@@ -82,13 +82,13 @@
     <script>
       // About view
 aboutBtn.addEventListener("click", () => {
+  pageTitle.textContent = "Puzzles 🧩";
   viewer.innerHTML = `
     <div class="info-screen">
 	
-    <h1>🧩 🧩 🧩 🧩</h1>
-      <h2>Puzzles</h2>
+      <h3>Click on the tiles surrounding the empty space to move them and complete the puzzle.</h3 >
       
-      <p>INSTRUCTIONS: Click on the tiles surrounding the empty space to move them and complete the puzzle.</p>
+      
 	  <p>Score:<br>🏅 Excelent: 0-50 Tries<br> 🥈 Normal: 51-99 Tries<br> 🥉 Insufficient: 100 or more Tries</p><br>
 <a class="playbtn" href="index_2e.html">Play</a>
 
