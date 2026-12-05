@@ -70,7 +70,7 @@ a {
       box-sizing: border-box;
       align-items: center;
         align-content: center;  
-        width: 900px;
+        width: 1024px;
         z-index: 3;
     }
   /* Header */
@@ -98,7 +98,7 @@ a {
 }
     /* Viewer */
     .viewer {
-     
+     background: white;
       border-radius: 20px;
       margin-bottom: 20px;
       display: flex;
@@ -109,7 +109,7 @@ a {
 
     .art-frame {
       width: 100%;
-      height: 300px;
+      height: 200px;
      
   background: white;
         border-radius: 20px;
@@ -127,30 +127,31 @@ a {
 
     /* Thumbnails */
     .thumbnails {
-      background: snow;
+      background: white;
       padding: 10px 10px 0px 10px;
       border-radius: 9px;
       margin-bottom: 18px;
       overflow-x: auto;
-      white-space: nowrap;
+      white-space: normal;
         border: 1px solid lightblue; 
         box-shadow: 0px 0px 7px #233234;
         align-content: center;
     }
 #thumbnails {
-        display: grid;
+        display: content;
     
     grid-auto-flow: column;
     }
     .thumbnail {
       height: 200px;
-        max-width: 240px;
+        max-width: 220px;
       display: inline-block;
-        object-fit: contain;
+        object-fit: cover;
       margin: 0px 10px 4px 10px;
       cursor: pointer;
   transition: 0.3s;
     }
+
 /* ACTIVE STATE */
 .thumbnail.active {
   outline: 2px solid gold;
@@ -198,9 +199,9 @@ a {
     /* Bottom buttons */
     .bottom-buttons {
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
       gap: 15px;
-        margin: 0px 15px;  
+        margin: 0px;  
     }
 
     .bottom-buttons button {
@@ -242,7 +243,7 @@ a {
         box-shadow: 0px 0px 7px #233234;
         border: 0 solid #233234;
         font-family: 'Candara', sans-serif;
-        
+        max-width: 200px;
 }
 
 .info-screen {
@@ -317,7 +318,7 @@ a {
 }
 
 
-.front1 h2 {
+.front1 h1 {
     margin: 10px 0px;
     font-weight: normal;
 }
@@ -417,10 +418,10 @@ z-index: 5
     }
 
 .grid {
-      width: 870px;
+      width: 99%;
       display: grid;
       grid-template-columns: repeat(6, 1fr);
-      gap: 3px 5px;
+      gap: 5px;
     }
 
  .card {
@@ -450,6 +451,7 @@ z-index: 5
       background-position: center;
       transform: rotateY(180deg);
     }
+    
 
     .back {
       --s: 15px; /* control the size*/

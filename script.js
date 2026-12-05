@@ -1,18 +1,18 @@
 const viewer = document.getElementById("viewerContent");
 const aboutBtn = document.getElementById("aboutBtn");
-const pageTitle = document.getElementById("pageTitle");
+
 
 // Default artwork view
 
 function loadArtwork(art) {
     currentZoomIndex = 0; // reset zoom
-  pageTitle.textContent = art.title;
+  
     
   viewer.innerHTML = `
     <div class="card1" id="card1">
       <div class="front1">
-        <h2>${art.size}</h2>
-        <h2>${art.info}</h2>
+        <h1>${art.title}</h1>
+        
         <a href="${art.link}" class="playbtn">▶</a>
       </div>
       
@@ -23,12 +23,11 @@ function loadArtwork(art) {
 
 // About view
 aboutBtn.addEventListener("click", () => {
-  pageTitle.textContent = "Rompecabezas 🧩";
   viewer.innerHTML = `
     <div class="info-screen">
 	
       <h3>Haz clic en las piezas alrededor de la pieza vacía para moverla y completar el rompecabezas.</h3>
-	  <p>Puntuacion:<br>🥇 Excelente: 0-50 Intentos<br> 🥈 Normal: 51-99 Intentos<br> 🥉 Insuficiente: 100 o mas Intentos</p><br>
+	  <p>🧩🧩🧩</p><br>
 <a class="playbtn" href="index_2.html">Jugar</a>
 
     </div>
