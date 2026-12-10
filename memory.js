@@ -72,6 +72,9 @@ function saveProgress(tries, medalIcon) {
 }
 
 let tries = 0;
+let timerStartTime = null;
+let timerInterval = null;
+let elapsedSeconds = 0;
 
 
 // Create cards array
@@ -113,6 +116,14 @@ function init() {
   firstCard = null;
   secondCard = null;
   lock = false;
+  timerStartTime = null;
+  elapsedSeconds = 0;
+  if (timerInterval !== null) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+  updateTimerDisplay();
+  updateActivePlayerDisplay();
 
   shuffle(cards);
 
@@ -157,6 +168,7 @@ document.getElementById("tries").textContent = `: ${tries}`;
 function flipCard(card, item) {
   if (lock || card.classList.contains("flip")) return;
 
+  startTimer();
   card.classList.add("flip");
 
   if (!firstCard) {
@@ -182,6 +194,7 @@ document.getElementById("tries").textContent = `: ${tries}`;
     resetTurn();
 
     if (matches === pairs.length) {
+      stopTimer();
       setTimeout(showWin, 300);
     }
 
@@ -220,6 +233,7 @@ function showWin() {
     <h1 data-i18n="title">🎉 !Completado! 🎊</h1>
     <h1 data-i18n="medal_title">Has ganado una medalla de:</h1>
 <h1><span style="font-size: 80px">${medal.icon}</span></h1>
+<h3 data-i18n="final_time" data-time="${formatTime(elapsedSeconds)}"></h3>
 <h3 data-i18n="invite"><br><br>*Te invito a instalar la version de este juego para dispositivos Android. <br>Disponible en Google Play Store.</h3>
       <br><br>
       <button id="gobackbtn" onclick="reloadPage()">⨞</button>
@@ -242,6 +256,54 @@ function reloadPage() {
 }
 
 init();
+
+function formatTime(seconds) {
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  const remainingSeconds = seconds % 60;
+  const paddedMinutes = String(minutes).padStart(2, "0");
+  const paddedSeconds = String(remainingSeconds).padStart(2, "0");
+  return hours > 0
+    ? `${String(hours).padStart(2, "0")}:${paddedMinutes}:${paddedSeconds}`
+    : `${paddedMinutes}:${paddedSeconds}`;
+}
+
+function updateTimerDisplay() {
+  const timer = document.getElementById("timer");
+  if (!timer) return;
+  timer.textContent = formatTime(elapsedSeconds);
+}
+
+function startTimer() {
+  if (timerStartTime !== null) return;
+  timerStartTime = Date.now();
+  timerInterval = setInterval(() => {
+    elapsedSeconds = Math.floor((Date.now() - timerStartTime) / 1000);
+    updateTimerDisplay();
+  }, 1000);
+}
+
+function stopTimer() {
+  if (timerStartTime === null) return;
+  elapsedSeconds = Math.floor((Date.now() - timerStartTime) / 1000);
+  timerStartTime = null;
+  clearInterval(timerInterval);
+  timerInterval = null;
+  updateTimerDisplay();
+}
+
+function updateActivePlayerDisplay() {
+  const playerDisplay = document.getElementById("active-player");
+  if (!playerDisplay) return;
+  let player = "1";
+  try {
+    const storedPlayer = localStorage.getItem(ACTIVE_PLAYER_KEY);
+    if (storedPlayer === "2" || storedPlayer === "3") player = storedPlayer;
+  } catch (e) {
+    console.error("Could not read the selected player.", e);
+  }
+  playerDisplay.textContent = String.fromCharCode(64 + Number(player));
+}
 
 function getMedal(tries) {
 
@@ -271,6 +333,7 @@ const translations = {
   es: {
     title: "🎉 !Completado! 🎊",
     medal_title: 'Has ganado una medalla de:',
+    final_time: "Tiempo final: {time}",
     invite: "*Te invito a instalar la version de este juego para Android. <br>Disponible en Google Play Store.",
     
   },
@@ -278,6 +341,7 @@ const translations = {
   en: {
     title: "🎉 !Completed! 🎊",
     medal_title: 'You have won a medal:',
+    final_time: "Final time: {time}",
     invite: "*You can also install the version of this game for Android. <br>Available on the Google Play Store.",
     
   }
@@ -291,7 +355,8 @@ function setLanguage(lang) {
 function applyTranslations() {
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const key = el.dataset.i18n;
-    el.innerHTML = translations[currentLang][key] || translations.en[key] || "";
+    const translated = translations[currentLang][key] || translations.en[key] || "";
+    el.innerHTML = translated.replace("{time}", el.dataset.time || "");
   });
 }
 

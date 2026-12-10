@@ -96,6 +96,10 @@ a {
     margin: 0px;
     font-weight: normal;
 }
+.active-player {
+  font-size: 0.75em;
+  white-space: nowrap;
+}
     /* Viewer */
     .viewer {
      background: white;
