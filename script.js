@@ -154,7 +154,7 @@ const artworks = {
   sports: [
     {
       img: "hum1.jpg",
-      title: "Figuras Historicas 🕒",
+      title: "Figuras Historicas 📜",
       size: "Descubre y Aprende las Figuras Historicas.",
       link: "index_21.html",
         info: "20 Cartas 🂠<br><br>🥇 Excelente: - 20 Intentos  🥈 Normal: - 30 Intentos  🥉 Insuficiente: 31 + Intentos"
@@ -327,7 +327,7 @@ const artworks = {
   sports2: [
     {
       img: "../hum1.jpg",
-      title: "Universal History",
+      title: "Universal History 📜",
       size: "Flip and Discover the Universal History.",
       link: "index_21e.html",
         info: "20 Cards 🂠<br><br>🥇 Excelent: - 20 Tries  🥈 Normal: - 30 Tries  🥉 Insufficient: 31 + Tries"
@@ -341,7 +341,7 @@ const artworks = {
     },
       {
       img: "../hum3.jpg",
-      title: " Tecnological Advances ⚙️",
+      title: " Tecnological Advances 📱",
       size: "Flip and Discover the Tecnological Advances.",
       link: "index_23e.html",
         info: "16 Cards 🂠<br><br>🥇 Excelent: -14 Tries 🥈 Normal: -21 Tries 🥉 Insufficient: 22 + Tries"
